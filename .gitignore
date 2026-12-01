@@ -1,0 +1,29 @@
+# Environment & secrets (keep templates only)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.sqlite
+*.sqlite3
+backend/captionflow.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Next.js / Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
