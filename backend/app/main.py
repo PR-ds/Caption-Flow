@@ -23,8 +23,13 @@ from app.seed import seed_workspace
 settings = get_settings()
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+_db_initialized = False
+
+
+def ensure_db_initialized() -> None:
+    global _db_initialized
+    if _db_initialized:
+        return
     Base.metadata.create_all(bind=engine)
     if settings.SEED_ON_STARTUP:
         db = SessionLocal()
@@ -32,6 +37,12 @@ async def lifespan(app: FastAPI):
             seed_workspace(db)
         finally:
             db.close()
+    _db_initialized = True
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    ensure_db_initialized()
     yield
 
 
@@ -54,12 +65,29 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def init_db_middleware(request: Request, call_next):
+    ensure_db_initialized()
+    return await call_next(request)
+
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     return JSONResponse(
         status_code=500,
         content={"detail": "An unexpected internal error occurred.", "type": type(exc).__name__},
     )
+
+
+@app.get("/", tags=["Health"])
+def root():
+    return {
+        "service": settings.APP_NAME,
+        "status": "ok",
+        "version": "2.0.0",
+        "docs": "/docs",
+        "health": "/health",
+    }
 
 
 @app.get("/health", tags=["Health"])

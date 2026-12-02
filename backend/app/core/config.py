@@ -8,6 +8,23 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+_IS_VERCEL = bool(os.getenv("VERCEL"))
+_DEFAULT_DB_URL = "sqlite:////tmp/captionflow.db" if _IS_VERCEL else "sqlite:///./captionflow.db"
+_DEFAULT_UPLOAD_DIR = "/tmp/captionflow_uploads" if _IS_VERCEL else "./uploads"
+_DEFAULT_CORS = (
+    "https://captionflow-lime.vercel.app,"
+    "https://captionflow-pr-ds.vercel.app,"
+    "https://captionflow-git-main-pr-ds.vercel.app,"
+    "http://localhost:3000,http://127.0.0.1:3000"
+)
+
+
+def _normalize_db_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return "postgresql://" + url[len("postgres://"):]
+    return url
+
+
 class Settings:
     """Application settings loaded from environment variables."""
 
@@ -15,7 +32,7 @@ class Settings:
     API_V1_PREFIX: str = "/api/v1"
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
 
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./captionflow.db")
+    DATABASE_URL: str = _normalize_db_url(os.getenv("DATABASE_URL", _DEFAULT_DB_URL))
     APP_SECRET_KEY: str = os.getenv("APP_SECRET_KEY", "captionflow-dev-secret-key-change-me")
 
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
@@ -24,13 +41,11 @@ class Settings:
 
     CORS_ORIGINS: List[str] = [
         origin.strip()
-        for origin in os.getenv(
-            "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
-        ).split(",")
+        for origin in os.getenv("CORS_ORIGINS", _DEFAULT_CORS).split(",")
         if origin.strip()
     ]
 
-    UPLOAD_DIR: Path = Path(os.getenv("UPLOAD_DIR", "./uploads")).resolve()
+    UPLOAD_DIR: Path = Path(os.getenv("UPLOAD_DIR", _DEFAULT_UPLOAD_DIR)).resolve()
     MAX_UPLOAD_MB: int = int(os.getenv("MAX_UPLOAD_MB", "50"))
 
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
