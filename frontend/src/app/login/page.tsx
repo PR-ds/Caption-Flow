@@ -38,12 +38,12 @@ export default function LoginPage() {
   };
 
   const handleDemoFill = async () => {
-    setEmail("admin@captionflow.ai");
-    setPassword("CaptionFlow123!");
+    setEmail("admin@projectflow.ai");
+    setPassword("ProjectFlow123!");
     setSubmitting(true);
     setError(null);
     try {
-      await login("admin@captionflow.ai", "CaptionFlow123!");
+      await login("admin@projectflow.ai", "ProjectFlow123!");
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Demo login failed");
@@ -71,9 +71,9 @@ export default function LoginPage() {
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-sky-500 font-bold text-white shadow-md">
-              CF
+              PF
             </div>
-            <span className="text-xl font-bold text-slate-900 dark:text-white">CaptionFlow</span>
+            <span className="text-xl font-bold text-slate-900 dark:text-white">Project Flow</span>
           </Link>
           <h1 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
             Welcome back
@@ -183,11 +183,11 @@ export default function LoginPage() {
             className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-xs font-semibold text-brand-600 transition hover:bg-brand-500/20 dark:text-brand-300"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Instant Demo Admin Sign-In (admin@captionflow.ai)
+            Instant Demo Admin Sign-In (admin@projectflow.ai)
           </button>
 
           <p className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
-            New to CaptionFlow?{" "}
+            New to Project Flow?{" "}
             <Link href="/register" className="font-semibold text-brand-500 hover:underline">
               Create an account
             </Link>

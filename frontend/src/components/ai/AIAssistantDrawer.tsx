@@ -153,7 +153,7 @@ export function AIAssistantDrawer({
             </div>
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-                CaptionFlow AI Copilot
+                Project Flow AI Copilot
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Planning, task breakdowns, note summaries & reports

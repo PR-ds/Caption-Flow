@@ -9,8 +9,8 @@ load_dotenv()
 
 
 _IS_VERCEL = bool(os.getenv("VERCEL"))
-_DEFAULT_DB_URL = "sqlite:////tmp/captionflow.db" if _IS_VERCEL else "sqlite:///./captionflow.db"
-_DEFAULT_UPLOAD_DIR = "/tmp/captionflow_uploads" if _IS_VERCEL else "./uploads"
+_DEFAULT_DB_URL = "sqlite:////tmp/projectflow.db" if _IS_VERCEL else "sqlite:///./projectflow.db"
+_DEFAULT_UPLOAD_DIR = "/tmp/projectflow_uploads" if _IS_VERCEL else "./uploads"
 _DEFAULT_CORS = (
     "https://captionflow-lime.vercel.app,"
     "https://captionflow-pr-ds.vercel.app,"
@@ -28,12 +28,12 @@ def _normalize_db_url(url: str) -> str:
 class Settings:
     """Application settings loaded from environment variables."""
 
-    APP_NAME: str = os.getenv("APP_NAME", "CaptionFlow API")
+    APP_NAME: str = os.getenv("APP_NAME", "Project Flow API")
     API_V1_PREFIX: str = "/api/v1"
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
 
     DATABASE_URL: str = _normalize_db_url(os.getenv("DATABASE_URL", _DEFAULT_DB_URL))
-    APP_SECRET_KEY: str = os.getenv("APP_SECRET_KEY", "captionflow-dev-secret-key-change-me")
+    APP_SECRET_KEY: str = os.getenv("APP_SECRET_KEY", "projectflow-dev-secret-key-change-me")
 
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
     SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "")

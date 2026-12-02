@@ -1,7 +1,7 @@
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
-const TOKEN_STORAGE_KEY = "captionflow_access_token";
+const TOKEN_STORAGE_KEY = "projectflow_access_token";
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;

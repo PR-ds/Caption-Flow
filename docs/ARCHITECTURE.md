@@ -1,4 +1,4 @@
-# CaptionFlow — System Architecture & Component Structure
+# Project Flow — System Architecture & Component Structure
 
 ## 1. High-Level System Architecture
 
@@ -17,7 +17,7 @@ flowchart LR
 
 1. **Zero Monetization Gatekeeping**: Every workspace capability—AI Assistant, unlimited projects, documents, team collaboration, and analytics—is available out of the box with no billing, plan checks, or feature flags tied to tiers.
 2. **Modular Monolith Backend**: Clean FastAPI router isolation (`auth`, `dashboard`, `projects`, `tasks`, `ai`, `documents`, `team`, `notifications`, `search`, `admin`) backed by shared service/repository helpers.
-3. **Resilient Auth Flow**: Production verifies Supabase Auth JWT tokens (`HS256`/`JWKS`). In local demo/test mode, signed CaptionFlow dev tokens or Supabase sessions work seamlessly without blocking developer setup.
+3. **Resilient Auth Flow**: Production verifies Supabase Auth JWT tokens (`HS256`/`JWKS`). In local demo/test mode, signed Project Flow dev tokens or Supabase sessions work seamlessly without blocking developer setup.
 4. **Enterprise Frontend Architecture**: Next.js App Router with route groups, reusable glassmorphic primitives, keyboard-first command palette (`Cmd/Ctrl + K`), optimistic drag-and-drop Kanban updates, and responsive mobile drawer navigation.
 
 ## 3. Folder Structure

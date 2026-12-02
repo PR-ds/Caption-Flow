@@ -49,7 +49,7 @@ def _call_llm_if_configured(system_prompt: str, user_prompt: str) -> Tuple[Optio
         except Exception:
             pass
 
-    return None, "captionflow-local-copilot"
+    return None, "projectflow-local-copilot"
 
 
 def generate_project_plan(
@@ -62,7 +62,7 @@ def generate_project_plan(
     project_id: Optional[str] = None,
 ) -> AIGeneration:
     system_prompt = (
-        "You are CaptionFlow AI Copilot, an enterprise technical program manager. "
+        "You are Project Flow AI Copilot, an enterprise technical program manager. "
         "Return a crisp markdown project plan with phases, milestones, risks, and staffing guidance."
     )
     user_prompt = (
@@ -91,7 +91,7 @@ def generate_project_plan(
             f"- Execute end-to-end regression testing, load verification, and doc handoff.\n"
             f"- Conduct stakeholder demo and post-launch monitoring checklist.\n\n"
             f"#### Key Risks & Mitigations\n"
-            f"- **Scope creep:** Lock weekly sprint commitments via CaptionFlow priority levels.\n"
+            f"- **Scope creep:** Lock weekly sprint commitments via Project Flow priority levels.\n"
             f"- **Dependency bottlenecks:** Surface blocked tasks early in Team Discussions."
         )
 
@@ -124,7 +124,7 @@ def generate_task_breakdown(
     context: Optional[str] = None,
 ) -> AIGeneration:
     system_prompt = (
-        "You are CaptionFlow AI Copilot. Break down the objective into 5-7 concrete tasks with priorities and hour estimates."
+        "You are Project Flow AI Copilot. Break down the objective into 5-7 concrete tasks with priorities and hour estimates."
     )
     user_prompt = f"Objective: {objective}\nContext: {context or 'General workspace deliverable'}"
     llm_text, provider = _call_llm_if_configured(system_prompt, user_prompt)
@@ -213,7 +213,7 @@ def summarize_meeting_notes(
             f"#### Executive Summary\n{summary_lead}\n\n"
             f"#### Action Items\n{actions_md}\n\n"
             f"#### Key Follow-Ups\n"
-            f"- Confirm owners and target deadlines inside the CaptionFlow Task Board.\n"
+            f"- Confirm owners and target deadlines inside the Project Flow Task Board.\n"
             f"- Share this summary in Team Discussions for asynchronous sign-off."
         )
 

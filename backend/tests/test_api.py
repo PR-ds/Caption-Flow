@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 # Ensure isolated test DB & upload directory before importing app
-_TMP_DIR = tempfile.mkdtemp(prefix="captionflow_test_")
+_TMP_DIR = tempfile.mkdtemp(prefix="projectflow_test_")
 os.environ["DATABASE_URL"] = f"sqlite:///{Path(_TMP_DIR) / 'test.db'}"
 os.environ["UPLOAD_DIR"] = str(Path(_TMP_DIR) / "uploads")
 os.environ["SEED_ON_STARTUP"] = "true"
@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.main import app  # noqa: E402
 
 
-class CaptionFlowAPITestCase(unittest.TestCase):
+class ProjectFlowAPITestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._ctx = TestClient(app)
@@ -29,7 +29,7 @@ class CaptionFlowAPITestCase(unittest.TestCase):
     def _login_admin(self) -> str:
         res = self.client.post(
             "/api/v1/auth/login",
-            json={"email": "admin@captionflow.ai", "password": "CaptionFlow123!"},
+            json={"email": "admin@projectflow.ai", "password": "ProjectFlow123!"},
         )
         self.assertEqual(res.status_code, 200, res.text)
         return res.json()["access_token"]
@@ -48,7 +48,7 @@ class CaptionFlowAPITestCase(unittest.TestCase):
         reg = self.client.post(
             "/api/v1/auth/register",
             json={
-                "email": "jordan@captionflow.ai",
+                "email": "jordan@projectflow.ai",
                 "password": "Password123!",
                 "full_name": "Jordan Lee",
                 "job_title": "QA Lead",
@@ -68,7 +68,7 @@ class CaptionFlowAPITestCase(unittest.TestCase):
 
         forgot = self.client.post(
             "/api/v1/auth/forgot-password",
-            json={"email": "jordan@captionflow.ai"},
+            json={"email": "jordan@projectflow.ai"},
         )
         self.assertEqual(forgot.status_code, 200)
         self.assertTrue(forgot.json()["account_located"])
@@ -205,10 +205,10 @@ class CaptionFlowAPITestCase(unittest.TestCase):
         settings_res = self.client.patch(
             "/api/v1/admin/settings",
             headers=headers,
-            json={"settings": {"workspace_name": "CaptionFlow Enterprise QA"}},
+            json={"settings": {"workspace_name": "Project Flow Enterprise QA"}},
         )
         self.assertEqual(settings_res.status_code, 200)
-        self.assertEqual(settings_res.json()["workspace_name"]["value"], "CaptionFlow Enterprise QA")
+        self.assertEqual(settings_res.json()["workspace_name"]["value"], "Project Flow Enterprise QA")
 
         # Cleanup uploaded doc
         del_doc = self.client.delete(f"/api/v1/documents/{doc_id}", headers=headers)

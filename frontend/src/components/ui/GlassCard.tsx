@@ -125,7 +125,7 @@ export function Avatar({
         sizeClass
       )}
     >
-      {initials || "CF"}
+      {initials || "PF"}
     </div>
   );
 }

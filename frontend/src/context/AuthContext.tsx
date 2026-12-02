@@ -111,7 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const res = await apiFetch<AuthResponse>("/auth/google", {
       method: "POST",
       body: JSON.stringify({
-        email: "maya@captionflow.ai",
+        email: "maya@projectflow.ai",
         full_name: "Maya Chen",
       }),
     });

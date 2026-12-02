@@ -50,7 +50,7 @@ def create_access_token(subject: str, email: str, role: str, expires_in: int = 6
                 "role": role,
                 "iat": now,
                 "exp": now + expires_in,
-                "iss": "captionflow",
+                "iss": "projectflow",
             }
         ).encode("utf-8")
     )
@@ -82,7 +82,7 @@ def _verify_hs256_jwt(token: str, secret: str) -> Optional[Dict[str, Any]]:
 
 
 def decode_access_token(token: str) -> Optional[Dict[str, Any]]:
-    """Decode and verify a CaptionFlow token or Supabase Auth HS256 JWT."""
+    """Decode and verify a Project Flow token or Supabase Auth HS256 JWT."""
     settings = get_settings()
     payload = _verify_hs256_jwt(token, settings.APP_SECRET_KEY)
     if payload:

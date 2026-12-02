@@ -30,18 +30,18 @@ def seed_workspace(db: Session) -> None:
 
     # 1. Users
     admin = User(
-        email="admin@captionflow.ai",
-        password_hash=hash_password("CaptionFlow123!"),
+        email="admin@projectflow.ai",
+        password_hash=hash_password("ProjectFlow123!"),
         full_name="Alex Rivera",
         job_title="VP of Product & Platform",
         department="Product",
-        bio="Overseeing CaptionFlow architecture, roadmap execution, and AI copilot workflows.",
+        bio="Overseeing Project Flow architecture, roadmap execution, and AI copilot workflows.",
         role="admin",
         theme_preference="dark",
     )
     maya = User(
-        email="maya@captionflow.ai",
-        password_hash=hash_password("CaptionFlow123!"),
+        email="maya@projectflow.ai",
+        password_hash=hash_password("ProjectFlow123!"),
         full_name="Maya Chen",
         job_title="Staff Frontend Engineer",
         department="Engineering",
@@ -50,8 +50,8 @@ def seed_workspace(db: Session) -> None:
         theme_preference="dark",
     )
     liam = User(
-        email="liam@captionflow.ai",
-        password_hash=hash_password("CaptionFlow123!"),
+        email="liam@projectflow.ai",
+        password_hash=hash_password("ProjectFlow123!"),
         full_name="Liam O'Connor",
         job_title="Senior Backend Architect",
         department="Engineering",
@@ -59,8 +59,8 @@ def seed_workspace(db: Session) -> None:
         role="member",
     )
     sofia = User(
-        email="sofia@captionflow.ai",
-        password_hash=hash_password("CaptionFlow123!"),
+        email="sofia@projectflow.ai",
+        password_hash=hash_password("ProjectFlow123!"),
         full_name="Sofia Patel",
         job_title="Product Designer",
         department="Design",
@@ -72,8 +72,8 @@ def seed_workspace(db: Session) -> None:
 
     # 2. Projects
     p1 = Project(
-        key="CF-CORE",
-        name="CaptionFlow Core Workspace 2.0",
+        key="PF-CORE",
+        name="Project Flow Core Workspace 2.0",
         description="Next-generation unified workspace combining Kanban boards, real-time docs, and AI planning.",
         status="active",
         priority="urgent",
@@ -237,7 +237,7 @@ def seed_workspace(db: Session) -> None:
     # 4. Sample Document on disk
     spec_path = settings.UPLOAD_DIR / "seed_architecture_brief.md"
     spec_content = (
-        "# CaptionFlow 2.0 Architecture Brief\n\n"
+        "# Project Flow 2.0 Architecture Brief\n\n"
         "- Zero paywalls: every workspace feature is enabled by default.\n"
         "- Frontend: Next.js App Router + Tailwind CSS.\n"
         "- Backend: FastAPI + PostgreSQL + Supabase Auth.\n"
@@ -257,7 +257,7 @@ def seed_workspace(db: Session) -> None:
         Document(
             project_id=p1.id,
             uploader_id=admin.id,
-            title="CaptionFlow 2.0 Architecture Brief",
+            title="Project Flow 2.0 Architecture Brief",
             file_name="architecture_brief.md",
             mime_type="text/markdown",
             file_size=len(spec_content.encode("utf-8")),
@@ -284,7 +284,7 @@ def seed_workspace(db: Session) -> None:
     d1 = Discussion(
         project_id=p1.id,
         author_id=admin.id,
-        title="Welcome to CaptionFlow 2.0 — Q4 Delivery Priorities",
+        title="Welcome to Project Flow 2.0 — Q4 Delivery Priorities",
         body="All workspace features—including AI Copilot, Document Center, and Admin Oversight—are unlocked for the whole team. Drop blockers here or tag teammates with @name.",
         is_pinned=True,
     )
@@ -313,7 +313,7 @@ def seed_workspace(db: Session) -> None:
             project_id=p1.id,
             entity_type="document",
             action="uploaded",
-            summary="Alex Rivera uploaded document \"CaptionFlow 2.0 Architecture Brief\"",
+            summary="Alex Rivera uploaded document \"Project Flow 2.0 Architecture Brief\"",
         ),
         ActivityLog(
             actor_id=liam.id,
@@ -346,7 +346,7 @@ def seed_workspace(db: Session) -> None:
     db.add_all([
         SystemSetting(
             key="workspace_name",
-            value="CaptionFlow Enterprise",
+            value="Project Flow Enterprise",
             description="Organization workspace title displayed across the shell",
         ),
         SystemSetting(

@@ -31,7 +31,7 @@ def _to_ai_response(rec: AIGeneration) -> AIResponse:
         feature=rec.feature,
         content=rec.response,
         structured=getattr(rec, "_structured", {}),
-        provider=getattr(rec, "_provider", "captionflow-local-copilot"),
+        provider=getattr(rec, "_provider", "projectflow-local-copilot"),
         created_at=rec.created_at,
     )
 

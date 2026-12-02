@@ -16,7 +16,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
-    const saved = localStorage.getItem("captionflow_theme") as Theme | null;
+    const saved = localStorage.getItem("projectflow_theme") as Theme | null;
     const preferred: Theme =
       saved ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const setTheme = (next: Theme) => {
     setThemeState(next);
-    localStorage.setItem("captionflow_theme", next);
+    localStorage.setItem("projectflow_theme", next);
     document.documentElement.classList.toggle("dark", next === "dark");
   };
 

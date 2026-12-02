@@ -7,7 +7,7 @@ import { AuthProvider } from "@/context/AuthContext";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "CaptionFlow — AI-Powered Project & Workflow Management",
+  title: "Project Flow — AI-Powered Project & Workflow Management",
   description:
     "Enterprise-grade platform for projects, Kanban tasks, document management, team collaboration, and AI-assisted workflows—completely free and unlocked for every team.",
   keywords: [
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     "Kanban board",
     "team collaboration",
     "document center",
-    "CaptionFlow",
+    "Project Flow",
   ],
   openGraph: {
-    title: "CaptionFlow — AI-Powered Workspace",
+    title: "Project Flow — AI-Powered Workspace",
     description:
       "Manage projects, tasks, documents, and team collaboration with an integrated AI Copilot.",
     type: "website",

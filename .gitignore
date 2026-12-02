@@ -14,7 +14,7 @@ venv/
 *.db
 *.sqlite
 *.sqlite3
-backend/captionflow.db
+backend/projectflow.db
 backend/uploads/*
 !backend/uploads/.gitkeep
 

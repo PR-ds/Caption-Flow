@@ -62,10 +62,10 @@ export default function HomePage() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-sky-500 font-bold text-white shadow">
-              CF
+              PF
             </div>
             <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-              CaptionFlow
+              Project Flow
             </span>
           </Link>
 
@@ -114,7 +114,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            CaptionFlow unites project planning, drag-and-drop Kanban tasks, team discussions,
+            Project Flow unites project planning, drag-and-drop Kanban tasks, team discussions,
             document management, global search, and an integrated AI Copilot in one fast workspace.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -142,7 +142,7 @@ export default function HomePage() {
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    CF-CORE · Active Sprint Board
+                    PF-CORE · Active Sprint Board
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-300">

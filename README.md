@@ -1,6 +1,6 @@
-# CaptionFlow — AI-Powered Project & Workflow SaaS
+# Project Flow — AI-Powered Project & Workflow SaaS
 
-CaptionFlow is an enterprise-grade, modern AI-powered workspace for managing projects, tasks, documents, team collaboration, and AI-assisted workflows—with **every feature unlocked by default** (no paywalls, plans, tiers, or billing).
+Project Flow is an enterprise-grade, modern AI-powered workspace for managing projects, tasks, documents, team collaboration, and AI-assisted workflows—with **every feature unlocked by default** (no paywalls, plans, tiers, or billing).
 
 ## Architecture Overview
 

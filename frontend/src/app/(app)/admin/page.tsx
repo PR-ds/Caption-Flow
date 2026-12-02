@@ -27,7 +27,7 @@ export default function AdminPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [logs, setLogs] = useState<ActivityLog[]>([]);
   const [settings, setSettings] = useState<SettingMap>({});
-  const [workspaceName, setWorkspaceName] = useState("CaptionFlow Enterprise");
+  const [workspaceName, setWorkspaceName] = useState("Project Flow Enterprise");
   const [aiEnabled, setAiEnabled] = useState(true);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
@@ -65,7 +65,7 @@ export default function AdminPage() {
           Administrator Role Required
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Sign in with an administrator account (such as admin@captionflow.ai) to manage users and system settings.
+          Sign in with an administrator account (such as admin@projectflow.ai) to manage users and system settings.
         </p>
       </GlassCard>
     );

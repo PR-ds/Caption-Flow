@@ -16,7 +16,7 @@ def get_current_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
     db: Session = Depends(get_db),
 ) -> User:
-    """Resolve and validate the authenticated CaptionFlow user from a Bearer JWT."""
+    """Resolve and validate the authenticated Project Flow user from a Bearer JWT."""
     if not credentials or not credentials.credentials:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

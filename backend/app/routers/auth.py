@@ -46,7 +46,7 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
         db,
         user_id=user.id,
         notif_type="system",
-        title="Welcome to CaptionFlow",
+        title="Welcome to Project Flow",
         message="Your workspace is ready with all AI, task, document, and collaboration tools unlocked.",
         link="/dashboard",
     )

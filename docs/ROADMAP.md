@@ -1,4 +1,4 @@
-# CaptionFlow — Development Roadmap
+# Project Flow — Development Roadmap
 
 ## Phase 1: Foundation & Authentication (Week 1–2)
 - Initialize Next.js (App Router, TypeScript, Tailwind CSS) and FastAPI project skeletons.

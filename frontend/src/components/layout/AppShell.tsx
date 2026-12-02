@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center ambient-mesh">
         <div className="glass-panel rounded-2xl px-6 py-4 text-sm font-medium text-slate-500">
-          Loading CaptionFlow workspace...
+          Loading Project Flow workspace...
         </div>
       </div>
     );
@@ -90,11 +90,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="space-y-6">
         <Link href="/dashboard" className="flex items-center gap-2.5 px-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-sky-500 font-bold text-white shadow-md">
-            CF
+            PF
           </div>
           <div>
             <span className="block text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              CaptionFlow
+              Project Flow
             </span>
             <span className="block text-[11px] font-medium text-slate-400">
               AI Workspace

@@ -1,9 +1,9 @@
-# CaptionFlow — REST API Reference
+# Project Flow — REST API Reference
 
-Base URL: `https://api.captionflow.example.com/api/v1` (Local: `http://localhost:8000/api/v1`)
+Base URL: `https://api.projectflow.example.com/api/v1` (Local: `http://localhost:8000/api/v1`)
 Interactive Swagger UI: `/docs` | ReDoc: `/redoc` | Health Check: `GET /health`
 
-All authenticated endpoints accept `Authorization: Bearer <token>` (Supabase JWT or CaptionFlow session token).
+All authenticated endpoints accept `Authorization: Bearer <token>` (Supabase JWT or Project Flow session token).
 
 ---
 

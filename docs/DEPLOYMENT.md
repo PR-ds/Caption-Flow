@@ -1,4 +1,4 @@
-# CaptionFlow — Production Deployment Guide
+# Project Flow — Production Deployment Guide
 
 Deploy **Frontend on Vercel**, **Backend on Render**, and **PostgreSQL + Auth on Supabase**.
 

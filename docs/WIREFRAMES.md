@@ -1,11 +1,11 @@
-# CaptionFlow — UI Wireframe Descriptions
+# Project Flow — UI Wireframe Descriptions
 
 Design inspirations: **Linear** (crisp typography, keyboard-first command palette, dense status badges), **Notion** (clean document & sidebar hierarchy), **Trello/Asana/ClickUp** (fluid Kanban drag-and-drop & subtasks), **Whitestair** (airy glassmorphic surfaces, subtle hairline borders, high-contrast dark/light themes).
 
 ---
 
 ## 1. Public SEO Landing Page (`/`)
-- **Top Nav**: CaptionFlow logo mark, anchor links (`Features`, `AI Copilot`, `Workflows`, `Architecture`), Theme Toggle, `Sign In`, `Open Workspace` CTA. (Zero pricing/plans links.)
+- **Top Nav**: Project Flow logo mark, anchor links (`Features`, `AI Copilot`, `Workflows`, `Architecture`), Theme Toggle, `Sign In`, `Open Workspace` CTA. (Zero pricing/plans links.)
 - **Hero Section**: Gradient mesh backdrop with glassmorphic product preview frame showing live Kanban + AI Assistant split view, headline, and dual CTAs (`Launch Workspace`, `Explore Live Demo`).
 - **Core Capabilities Bento Grid**: 6 glass cards covering Projects, Kanban & List Tasks, AI Assistant, Document Center, Team Collaboration, and Admin Oversight.
 - **Interactive AI Preview Strip**: Shows Meeting Notes -> Action Items & Project Roadmap transformation.
@@ -28,7 +28,7 @@ Design inspirations: **Linear** (crisp typography, keyboard-first command palett
 
 ## 5. Projects (`/projects`)
 - **Header Toolbar**: Status filter chips (`All`, `Active`, `Planning`, `On Hold`, `Completed`), Priority filter, Search input, `+ New Project` modal button.
-- **Project Cards Grid**: Project Key badge (`CF-CORE`), Priority pill, Description, Progress bar (`0–100%`), Member avatar stack, Task count, Due date, Edit/Delete quick actions.
+- **Project Cards Grid**: Project Key badge (`PF-CORE`), Priority pill, Description, Progress bar (`0–100%`), Member avatar stack, Task count, Due date, Edit/Delete quick actions.
 
 ## 6. Tasks (`/tasks`)
 - **Toolbar**: Project filter dropdown, Assignee & Priority filters, View switcher (`Kanban Board` | `List View`), `+ New Task` button.

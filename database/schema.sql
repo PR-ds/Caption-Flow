@@ -1,4 +1,4 @@
--- CaptionFlow PostgreSQL Database Schema
+-- Project Flow PostgreSQL Database Schema
 -- Compatible with Supabase PostgreSQL and Render Managed PostgreSQL
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -223,7 +223,7 @@ CREATE TABLE IF NOT EXISTS system_settings (
 
 INSERT INTO system_settings (key, value, description)
 VALUES
-    ('workspace_name', '"CaptionFlow Workspace"'::jsonb, 'Display name of the organization workspace'),
+    ('workspace_name', '"Project Flow Workspace"'::jsonb, 'Display name of the organization workspace'),
     ('ai_assistant_enabled', 'true'::jsonb, 'Enable AI planning, breakdown, summarization, and reporting'),
     ('allow_public_registration', 'true'::jsonb, 'Allow new users to sign up directly'),
     ('default_task_view', '"kanban"'::jsonb, 'Default task view mode for new members'),

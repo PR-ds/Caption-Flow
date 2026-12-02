@@ -21,7 +21,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
 class Base(DeclarativeBase):
-    """Base declarative class for all CaptionFlow ORM models."""
+    """Base declarative class for all Project Flow ORM models."""
 
 
 def get_db() -> Generator[Session, None, None]:
